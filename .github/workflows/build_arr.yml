@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -20,30 +21,28 @@ jobs:
 
       - name: Build AARs
         run: |
-          ./gradlew :miuix-blur:assemble \
-                    :miuix-core:assemble \
-                    :miuix-glass:assemble \
-                    :miuix-icons-symbol:assemble \
-                    :miuix-material:assemble \
-                    :miuix-nav:assemble \
-                    :miuix-preference:assemble \
-                    :miuix-squircle:assemble \
+          ./gradlew :miuix-core:assemble \
                     :miuix-ui:assemble \
-                    :miuix-window:assemble
+                    :miuix-preference:assemble \
+                    :miuix-material:assemble \
+                    :miuix-blur:assemble \
+                    :miuix-glass:assemble \
+                    :miuix-squircle:assemble \
+                    :miuix-icons-symbol:assemble \
+                    :miuix-nav:assemble
 
       - name: Collect AARs
         run: |
           mkdir -p artifacts
-          cp miuix-blur/build/outputs/aar/* artifacts/
-          cp miuix-core/build/outputs/aar/* artifacts/
-          cp miuix-glass/build/outputs/aar/* artifacts/
-          cp miuix-icons-symbol/build/outputs/aar/* artifacts/
-          cp miuix-material/build/outputs/aar/* artifacts/
-          cp miuix-nav/build/outputs/aar/* artifacts/
-          cp miuix-preference/build/outputs/aar/* artifacts/
-          cp miuix-squircle/build/outputs/aar/* artifacts/
-          cp miuix-ui/build/outputs/aar/* artifacts/
-          cp miuix-window/build/outputs/aar/* artifacts/
+          cp miuix-core/build/outputs/aar/*.aar artifacts/
+          cp miuix-ui/build/outputs/aar/*.aar artifacts/
+          cp miuix-preference/build/outputs/aar/*.aar artifacts/
+          cp miuix-material/build/outputs/aar/*.aar artifacts/
+          cp miuix-blur/build/outputs/aar/*.aar artifacts/
+          cp miuix-glass/build/outputs/aar/*.aar artifacts/
+          cp miuix-squircle/build/outputs/aar/*.aar artifacts/
+          cp miuix-icons-symbol/build/outputs/aar/*.aar artifacts/
+          cp miuix-nav/build/outputs/aar/*.aar artifacts/
 
       - name: Upload AARs
         uses: actions/upload-artifact@v4
